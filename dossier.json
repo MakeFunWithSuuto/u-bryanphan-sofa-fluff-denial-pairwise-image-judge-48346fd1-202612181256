@@ -1,0 +1,7 @@
+{
+  "entry": "main.py",
+  "output": "/output/entry.png, 1024x1024 PNG, about 220 KB",
+  "joke": "A golden retriever sits proudly in a blizzard of exploded sofa-cushion stuffing and denies everything: stuffing stuck on its head, ear and nose, a halo over its head, a whistled tune in the air, and a speech bubble saying WHAT CUSHION? The torn red cushion lies gutted beside it, scraps of red fabric litter the floor, and a framed sign on the wall says GOOD BOY.",
+  "scene": ["sofa and wall", "framed GOOD BOY sign", "starburst of stuffing", "gutted red cushion", "speech bubble", "whistled notes"],
+  "functions": ["background", "sofa", "wall_frame", "burst", "shadow", "tail", "body", "collar", "head", "halo", "fluff_on_dog", "carcass", "pile", "shreds", "flying", "note", "sparkle", "bubble"]
+}
