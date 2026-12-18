@@ -126,8 +126,8 @@ def shadow(c):
 
 
 def tail(c):
-    c.shape(zig(822, 822, 58, 150, 30, 0.06, 0.95), GOLD, OUT, 7)
-    c.shape(zig(832, 808, 28, 102, 22, 0.06, 0.95), (246, 206, 130), OUT, 4)
+    c.shape(zig(822, 822, 62, 150, 44, 0.035, 0.95), GOLD, OUT, 7)
+    c.shape(zig(832, 806, 30, 104, 34, 0.035, 0.95), (246, 206, 130), OUT, 4)
 
 
 def body(c):
@@ -162,28 +162,34 @@ def collar(c):
 
 
 def head(c):
-    c.shape(zig(512, 392, 152, 150, 30, 0.07), GOLD, OUT, 7)
+    c.shape(zig(512, 394, 158, 152, 46, 0.032), GOLD, OUT, 7)
     for sx in (1, -1):
-        ear = zig(358, 396, 50, 132, 24, 0.07, 0.12)
+        ear = zig(356, 398, 48, 130, 30, 0.045, 0.1)
         ear = ear if sx == 1 else mirror(ear)
         c.shape(ear, GOLD_DARK, OUT, 7)
-    muzzle = [(512, 394), (562, 404), (600, 442), (592, 492), (552, 522), (512, 528),
-              (472, 522), (432, 492), (424, 442), (462, 404)]
+    muzzle = [(512, 384), (566, 396), (606, 440), (600, 500), (560, 540), (512, 548),
+              (464, 540), (424, 500), (418, 440), (458, 396)]
     c.shape(spline(muzzle, True, 7), CREAM, OUT, 6)
     for sx in (1, -1):
         ex = 456 if sx == 1 else 568
-        c.shape(ellipse(ex, 352, 31, 36), (50, 30, 22), OUT, 5)
-        c.disc(ex - 8, 340, 11, 13, WHITE)
-        c.disc(ex + 9, 364, 5, 5, WHITE, 0.9)
-        brow = [(ex - 30, 304), (ex, 284), (ex + 30, 300)]
+        c.shape(ellipse(ex, 354, 31, 35), (50, 30, 22), OUT, 5)
+        c.disc(ex - 7, 358, 9, 10, WHITE)
+        c.disc(ex + 10, 372, 4, 4, WHITE, 0.9)
+        arc = [math.pi + math.pi * i / 12 for i in range(13)]
+        c.shape([(ex + 34 * math.cos(a), 360 + 43 * math.sin(a)) for a in arc], GOLD, OUT, 5)
+        brow = [(ex - 30, 300), (ex, 280), (ex + 30, 296)]
         c.stroke(spline(brow, False, 6), 7, (160, 100, 32))
-    nose = [(476, 408), (548, 408), (554, 422), (528, 446), (512, 450), (496, 446), (470, 422)]
+    nose = [(474, 404), (550, 404), (556, 420), (528, 446), (512, 450), (496, 446), (468, 420)]
     c.shape(spline(nose, True, 6), (44, 28, 28), OUT, 4)
-    c.disc(494, 417, 13, 6, WHITE, 0.75)
-    c.stroke([(512, 450), (512, 470)], 5, OUT)
-    c.shape(ellipse(512, 490, 15, 18), (112, 44, 50), OUT, 5)
-    c.stroke(spline([(494, 482), (484, 494), (492, 508)], False, 5), 4, OUT)
-    c.stroke(spline([(530, 482), (540, 494), (532, 508)], False, 5), 4, OUT)
+    c.disc(494, 413, 14, 6, WHITE, 0.75)
+    c.stroke([(512, 450), (512, 474)], 5, OUT)
+    c.stroke(spline([(512, 474), (490, 494), (452, 486)], False, 6), 6, OUT)
+    c.stroke(spline([(512, 474), (538, 496), (586, 478)], False, 6), 6, OUT)
+    c.stroke(spline([(574, 484), (586, 478), (592, 466)], False, 4), 5, OUT)
+    scrap = [(558, 496), (596, 500), (606, 540), (594, 556), (584, 542), (572, 558), (562, 540), (552, 548)]
+    c.shape(scrap, RED, OUT, 4)
+    c.line([(566, 508), (594, 512)], 3, (255, 170, 140))
+    c.line([(570, 522), (598, 526)], 3, RED_DARK)
 
 
 def halo(c):
@@ -198,23 +204,24 @@ def fluff_on_dog(c, rng):
     puff(c, 700, 440, 28, rng)
     puff(c, 392, 526, 20, rng)
     puff(c, 538, 424, 11, rng)
-    puff(c, 580, 498, 14, rng)
+    puff(c, 470, 536, 15, rng)
     puff(c, 706, 832, 40, rng)
     puff(c, 330, 860, 30, rng)
 
 
 def carcass(c, rng):
-    top = spline([(56, 930), (200, 884), (370, 896), (448, 950), (420, 1004), (290, 1022), (130, 1020), (58, 984)], True, 7)
+    def at(pts):
+        return [(x + 36, y - 6) for x, y in pts]
+    top = spline(at([(56, 930), (200, 884), (370, 896), (448, 950), (420, 1004), (290, 1022), (130, 1020), (58, 984)]), True, 7)
     c.shape(top, RED, OUT, 7)
-    c.stroke(spline([(80, 936), (200, 900), (360, 910), (430, 952)], False, 8), 9, (255, 160, 130))
-    c.stroke(spline([(80, 982), (140, 1004), (290, 1006), (410, 984)], False, 8), 9, RED_DARK)
-    hole = zig(250, 944, 104, 30, 20, 0.17, 0.08)
-    c.shape(hole, (96, 28, 34), OUT, 5)
-    for bx, by in ((120, 968), (380, 972)):
+    c.stroke(spline(at([(80, 936), (200, 900), (360, 910), (430, 952)]), False, 8), 9, (255, 160, 130))
+    c.stroke(spline(at([(80, 982), (140, 1004), (290, 1006), (410, 984)]), False, 8), 9, RED_DARK)
+    c.shape(zig(286, 938, 104, 30, 20, 0.17, 0.08), (96, 28, 34), OUT, 5)
+    for bx, by in at([(120, 968), (380, 972)]):
         c.disc(bx, by, 10, 10, (255, 210, 72))
         c.stroke(ellipse(bx, by, 10, 10, n=12), 3, OUT, closed=True)
-    c.shape(ellipse(80, 1004, 14, 22, 0.3), (255, 208, 70), OUT, 4)
-    for (x, y, r) in ((176, 912, 38), (330, 908, 40), (250, 884, 52), (212, 848, 42), (300, 842, 46), (250, 800, 38)):
+    c.shape(ellipse(118, 998, 14, 22, 0.3), (255, 208, 70), OUT, 4)
+    for (x, y, r) in ((212, 906, 38), (366, 902, 40), (286, 878, 52), (248, 842, 42), (336, 836, 46), (290, 794, 38)):
         puff(c, x, y, r, rng)
 
 
@@ -254,7 +261,7 @@ def flying(c, rng):
         puff(c, x, y, r, rng)
     for _ in range(50):
         x, y = rng.uniform(30, 1000), rng.uniform(30, 900)
-        if 540 < x < 1000 and y < 260:
+        if (540 < x < 1000 and y < 260) or (330 < x < 700 and 220 < y < 570):
             continue
         r = rng.uniform(3.5, 7)
         c.disc(x, y, r + 1.5, r + 1.5, PUFF_LINE)
