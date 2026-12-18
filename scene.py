@@ -6,7 +6,7 @@ from font import glyph_strokes, text_width
 from raster import ellipse, spline
 
 OUT = (68, 38, 24)
-GOLD = (236, 174, 66)
+GOLD = (240, 182, 72)
 GOLD_DARK = (208, 138, 46)
 CREAM = (250, 225, 172)
 TEAL = (62, 132, 142)
@@ -115,7 +115,7 @@ def burst(c):
         r = 505 if i % 2 == 0 else 370
         a = 2 * math.pi * i / 44
         spikes.append((512 + r * math.cos(a), 590 + r * 0.95 * math.sin(a)))
-    c.fill([spikes], (255, 250, 228), 0.36)
+    c.fill([spikes], (255, 250, 228), 0.28)
     inner = [(512 + 0.62 * (x - 512), 590 + 0.62 * (y - 590)) for x, y in spikes]
     c.fill([inner], (255, 252, 240), 0.3)
 
@@ -132,13 +132,14 @@ def tail(c):
 
 def body(c):
     for sx in (1, -1):
-        pts = [(375, 805), (330, 790), (300, 840), (326, 892), (420, 900)]
-        pts = pts if sx == 1 else mirror(pts)
-        c.shape(ellipse(512 + sx * -137, 808, 112, 96, -0.35 * -sx), GOLD_DARK, OUT, 6)
+        c.shape(ellipse(512 - sx * 137, 808, 112, 96, 0.35 * sx), GOLD_DARK, OUT, 6)
     torso = [(410, 530), (352, 600), (326, 720), (316, 820), (350, 884), (512, 902),
              (674, 884), (708, 820), (698, 720), (672, 600), (614, 530)]
     c.shape(spline(torso, True, 8), GOLD, OUT, 7)
-    c.shape(zig(512, 690, 104, 146, 22, 0.1), (247, 214, 144), OUT, 5)
+    for sx, shade_x in ((1, 346), (-1, 678)):
+        c.disc(shade_x, 740, 26, 120, GOLD_DARK, 0.55, 0.05 * sx)
+    c.disc(512, 566, 140, 30, GOLD_DARK, 0.5)
+    c.shape(zig(512, 700, 106, 156, 30, 0.07), (249, 218, 150), OUT, 5)
     for sx in (1, -1):
         leg = [(446, 640), (494, 640), (500, 800), (506, 884), (438, 886), (442, 800)]
         leg = leg if sx == 1 else mirror(leg)
@@ -167,8 +168,8 @@ def head(c):
         ear = zig(356, 398, 48, 130, 30, 0.045, 0.1)
         ear = ear if sx == 1 else mirror(ear)
         c.shape(ear, GOLD_DARK, OUT, 7)
-    muzzle = [(512, 384), (566, 396), (606, 440), (600, 500), (560, 540), (512, 548),
-              (464, 540), (424, 500), (418, 440), (458, 396)]
+    muzzle = [(512, 384), (560, 394), (590, 430), (588, 490), (568, 540), (512, 558),
+              (456, 540), (436, 490), (434, 430), (464, 394)]
     c.shape(spline(muzzle, True, 7), CREAM, OUT, 6)
     for sx in (1, -1):
         ex = 456 if sx == 1 else 568
@@ -183,9 +184,9 @@ def head(c):
     c.shape(spline(nose, True, 6), (44, 28, 28), OUT, 4)
     c.disc(494, 413, 14, 6, WHITE, 0.75)
     c.stroke([(512, 450), (512, 474)], 5, OUT)
-    c.stroke(spline([(512, 474), (490, 494), (452, 486)], False, 6), 6, OUT)
-    c.stroke(spline([(512, 474), (538, 496), (586, 478)], False, 6), 6, OUT)
-    c.stroke(spline([(574, 484), (586, 478), (592, 466)], False, 4), 5, OUT)
+    c.stroke(spline([(512, 474), (492, 494), (460, 488)], False, 6), 6, OUT)
+    c.stroke(spline([(512, 474), (534, 496), (572, 484)], False, 6), 6, OUT)
+    c.stroke(spline([(562, 490), (572, 484), (578, 472)], False, 4), 5, OUT)
     scrap = [(558, 496), (596, 500), (606, 540), (594, 556), (584, 542), (572, 558), (562, 540), (552, 548)]
     c.shape(scrap, RED, OUT, 4)
     c.line([(566, 508), (594, 512)], 3, (255, 170, 140))
@@ -259,7 +260,7 @@ def flying(c, rng):
              (240, 330, 18), (130, 760, 24), (900, 780, 28), (370, 640, 12), (690, 640, 12), (480, 80, 14)]
     for (x, y, r) in spots:
         puff(c, x, y, r, rng)
-    for _ in range(50):
+    for _ in range(34):
         x, y = rng.uniform(30, 1000), rng.uniform(30, 900)
         if (540 < x < 1000 and y < 260) or (330 < x < 700 and 220 < y < 570):
             continue
